@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherNow — Live City Weather</title>
+  <meta name="description" content="Check real-time temperature and weather conditions for any city in the world with WeatherNow." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">🌤</span>
+        <span class="logo-text">WeatherNow</span>
+      </div>
+      <p class="tagline">Real-time weather for any city</p>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-wrapper">
+      <div class="search-box" id="searchBox">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Search for a city..."
+          autocomplete="off"
+          aria-label="Search city"
+        />
+        <button id="searchBtn" aria-label="Get weather">Get Weather</button>
+      </div>
+      <div class="suggestions" id="suggestions"></div>
+    </div>
+
+    <!-- Popular Cities -->
+    <div class="popular-section">
+      <p class="section-label">Popular Cities</p>
+      <div class="city-chips" id="cityChips">
+        <button class="chip" data-city="Paris">🇫🇷 Paris</button>
+        <button class="chip" data-city="New York">🇺🇸 New York</button>
+        <button class="chip" data-city="Tokyo">🇯🇵 Tokyo</button>
+        <button class="chip" data-city="London">🇬🇧 London</button>
+        <button class="chip" data-city="Dubai">🇦🇪 Dubai</button>
+        <button class="chip" data-city="Sydney">🇦🇺 Sydney</button>
+        <button class="chip" data-city="Cairo">🇪🇬 Cairo</button>
+        <button class="chip" data-city="Toronto">🇨🇦 Toronto</button>
+        <button class="chip" data-city="Berlin">🇩🇪 Berlin</button>
+        <button class="chip" data-city="Mumbai">🇮🇳 Mumbai</button>
+        <button class="chip" data-city="São Paulo">🇧🇷 São Paulo</button>
+        <button class="chip" data-city="Seoul">🇰🇷 Seoul</button>
+      </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loader" id="loader" style="display:none;">
+      <div class="spinner"></div>
+      <p>Fetching weather data…</p>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-card" id="errorCard" style="display:none;">
+      <span class="error-icon">⚠️</span>
+      <p id="errorMsg">City not found. Please try another name.</p>
+    </div>
+
+    <!-- Weather Card -->
+    <div class="weather-card" id="weatherCard" style="display:none;">
+      <div class="card-top">
+        <div class="city-info">
+          <h1 class="city-name" id="cityName">—</h1>
+          <p class="country-name" id="countryName">—</p>
+        </div>
+        <div class="weather-icon-wrap">
+          <span class="weather-emoji" id="weatherEmoji">☀️</span>
+        </div>
+      </div>
+
+      <div class="temp-display">
+        <span class="temp-value" id="tempValue">—</span>
+        <div class="temp-toggle">
+          <button class="unit-btn active" id="btnC" onclick="switchUnit('C')">°C</button>
+          <button class="unit-btn" id="btnF" onclick="switchUnit('F')">°F</button>
+        </div>
+      </div>
+
+      <p class="weather-desc" id="weatherDesc">—</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-icon">💧</span>
+          <span class="stat-value" id="humidity">—</span>
+          <span class="stat-label">Humidity</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">💨</span>
+          <span class="stat-value" id="windSpeed">—</span>
+          <span class="stat-label">Wind Speed</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🌡️</span>
+          <span class="stat-value" id="feelsLike">—</span>
+          <span class="stat-label">Feels Like</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">👁️</span>
+          <span class="stat-value" id="visibility">—</span>
+          <span class="stat-label">Visibility</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <span id="lastUpdated">Updated just now</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
